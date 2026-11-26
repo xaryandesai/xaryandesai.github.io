@@ -157,7 +157,7 @@ class Renderer:
                 check = '<svg class="email-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
                 result.append(f'<button class="copy-email" type="button" data-email="{escape(value)}" aria-label="Copy email address">{envelope}{check}</button>')
             else:
-                result.append(f'<a href="{escape(value)}" target="_blank" rel="noopener noreferrer" aria-label="{label}">{ICONS[kind]}</a>')
+                result.append(f'<a href="{escape(value)}" target="_blank" rel="noopener noreferrer" itemprop="sameAs" aria-label="{label}">{ICONS[kind]}</a>')
         return '<div class="author-links">' + ''.join(result) + '</div><span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>'
 
     def page(self, active: str, content: str, *, profile: bool = False, post: dict[str, Any] | None = None, title: str = '', route: str = '/') -> str:
@@ -180,7 +180,7 @@ class Renderer:
             photo = self.asset(self.config.get('photo') or '/assets/img/avatar-placeholder.svg')
             alt = f'{self.config["name"]} profile photo' if self.config.get('photo') else 'Profile photo placeholder'
             bio = escape(self.config.get('bio') or 'Your short introduction goes here.')
-            author = f'<div class="author"><img class="author-avatar" src="{escape(photo)}" alt="{escape(alt)}" width="70" height="70"><h2 class="author-name">{name}</h2><p class="author-bio">{bio}</p>{self.social()}</div>'
+            author = f'<div class="author" itemscope itemtype="https://schema.org/Person"><link itemprop="url" href="{escape(self.absolute('/'))}"><img itemprop="image" class="author-avatar" src="{escape(photo)}" alt="{escape(alt)}" width="70" height="70"><h2 class="author-name" itemprop="name">{name}</h2><p class="author-bio" itemprop="description">{bio}</p>{self.social()}</div>'
         return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(document_title)}</title>{metadata}
@@ -216,12 +216,12 @@ class Renderer:
             image = ''
             if post.get('image'):
                 src = escape(self.asset(post['image']))
-                image = f'<figure class="post-hero"><a href="{src}" aria-label="View full photo: {escape(post["image_alt"])}"><img src="{src}" alt="{escape(post["image_alt"])}"></a></figure>'
+                image = f'<figure class="post-hero"><a href="{src}" aria-label="View full photo: {escape(post["image_alt"])}"><img itemprop="image" src="{src}" alt="{escape(post["image_alt"])}"></a></figure>'
             body = anchor_headings(post.get('body_html', ''))
             # Root-relative authored content URLs use the optional deployment base path.
             if self.config.get('base_path'):
                 body = re.sub(r'(\b(?:href|src)=)([\"\'])(/(?!/)[^\"\']*)\2', lambda m: m[1]+m[2]+self.path(m[3])+m[2], body)
-            article = f'<article itemscope itemtype="https://schema.org/BlogPosting"><header class="header">{tag_row}<h1 class="header-title" itemprop="headline">{title}</h1><div class="post-meta"><time datetime="{d}" itemprop="datePublished">{display_date(d)}</time><span itemprop="author">{escape(self.config["name"])}</span></div></header><div class="page-content article-body" itemprop="articleBody">{image}{body}<p class="back-to-blog"><a href="{self.path("/blog/")}">← Back to the blog</a></p></div></article>'
+            article = f'<article itemscope itemtype="https://schema.org/BlogPosting"><link itemprop="mainEntityOfPage" href="{escape(self.absolute(route))}"><meta itemprop="description" content="{escape(post.get('excerpt', ''))}"><header class="header">{tag_row}<h1 class="header-title" itemprop="headline">{title}</h1><div class="post-meta"><time datetime="{d}" itemprop="datePublished">{display_date(d)}</time><span itemprop="author" itemscope itemtype="https://schema.org/Person"><link itemprop="url" href="{escape(self.absolute('/'))}"><span itemprop="name">{escape(self.config["name"])}</span></span></div></header><div class="page-content article-body" itemprop="articleBody">{image}{body}<p class="back-to-blog"><a href="{self.path("/blog/")}">← Back to the blog</a></p></div></article>'
             files[f'{post["slug"]}/index.html'] = self.page('blog', article, post=post, route=route)
         files['index.html'] = self.page('home', '<h3 class="posts-item-note">Recent Posts</h3>'+''.join(home_rows[:5]), profile=True)
         files['blog/index.html'] = self.page('blog', ''.join(blog_rows) or '<h1>Blog</h1>', title='Blog', route='/blog/')
@@ -242,6 +242,7 @@ class Renderer:
                 child = ET.SubElement(sitemap, f'{{{ns}}}url')
                 ET.SubElement(child, f'{{{ns}}}loc').text = self.absolute(route)
             files['sitemap.xml'] = ET.tostring(sitemap, encoding='unicode', xml_declaration=True)
+            files['robots.txt'] = f'User-agent: *\nAllow: /\n\nSitemap: {self.absolute("/sitemap.xml")}\n'
         return files
 
     def feed(self) -> str:
