@@ -137,6 +137,12 @@ def prepare(output: Path, url: str, as_of: date, *, source: Path = ROOT / "site"
             route = "" if relative == "index.html" else relative.removesuffix("index.html")
             canonical = urljoin(base, route)
             content = path.read_text()
+            is_redirect = '<meta http-equiv="refresh"' in content
+            if is_redirect:
+                target = re.search(r'<link rel="canonical" href="([^"]+)"', content)
+                if target is None:
+                    raise ValueError(f"Redirect has no canonical destination: {relative}")
+                canonical = target[1]
             content = re.sub(r'<link rel="canonical"[^>]*>', "", content)
             content = re.sub(r'<meta property="og:url"[^>]*>', "", content)
             content = re.sub(
@@ -171,7 +177,7 @@ def prepare(output: Path, url: str, as_of: date, *, source: Path = ROOT / "site"
                 )
             content = content.replace("<head>", "<head>" + head, 1)
             path.write_text(content)
-            if relative != "404.html":
+            if relative != "404.html" and not is_redirect:
                 urls.append(canonical)
         (staging / "robots.txt").write_text(
             f"User-agent: *\nAllow: /\n\nSitemap: {urljoin(base, 'sitemap.xml')}\n"

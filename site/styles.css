@@ -217,10 +217,10 @@ a { color: inherit; }
   .row-b p { padding-right: 0; }
 }
 
-/* ============ cursor: an 18 px dot that opens into a 22 px ring over anything you can use (as on the reference) */
+/* Visitor cursor: blue throughout the page, cream in the footer. */
 .cursor { position: fixed; left: 0; top: 0; width: 24px; height: 24px; margin: -2px 0 0 -2px; pointer-events: none; z-index: 1000; opacity: 0; transition: opacity .2s; }
 .cursor svg { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 3px 3px; transition: scale .3s var(--spring), rotate .3s var(--spring); filter: drop-shadow(0 1px 1.5px rgba(31, 29, 43, .28)); }
-.cursor svg path { fill: var(--ink); stroke: #fff; transition: fill .2s; }
+.cursor svg path { fill: var(--blue); stroke: #fff; transition: fill .2s; }
 .cursor.on { opacity: 1; }
 .cursor.you svg path { fill: var(--blue); }
 .cursor.link svg { scale: 1.15; rotate: -8deg; }
@@ -329,7 +329,7 @@ html[data-intro=settled] .hero .canvas, html[data-intro=out] .hero .canvas { opa
 .name-box.grab i:nth-child(4) { background: var(--mc); border-color: var(--mc); }
 .name-box.grab { border-color: var(--mc); }
 /* the visitor is a collaborator too */
-.cursor::after { content: "you"; position: absolute; left: 17px; top: 21px; padding: 4px 8px; border-radius: 11px; background: var(--blue); color: #fff; font: 500 11px/1 var(--sans); white-space: nowrap; opacity: 0; scale: .7; transform-origin: 0 0; transition: opacity .2s, scale .3s var(--spring); }
+.cursor::after { content: attr(data-label); position: absolute; left: 17px; top: 21px; padding: 4px 8px; border-radius: 11px; background: var(--blue); color: #fff; font: 500 11px/1 var(--sans); white-space: nowrap; opacity: 0; scale: .7; transform-origin: 0 0; transition: opacity .2s, scale .3s var(--spring); }
 .cursor.you::after { opacity: 1; scale: 1; }
 /* Chief's moods and reactions (from Control Room), on each tag's face */
 .cm .cb, .cm .ce { transform-box: fill-box; transform-origin: 50% 50%; }
@@ -477,10 +477,6 @@ html[data-intro=settled] .hero.met .quiet-toggle { opacity: 1; pointer-events: a
 .scout { position: absolute; left: 0; top: 0; z-index: 50; pointer-events: none; opacity: 0; transition: transform .75s cubic-bezier(.3, 1.15, .4, 1), opacity .35s; }
 .scout.in { opacity: 1; }
 .scout .mate-tag { pointer-events: none; }
-/* over running text, the normal I-beam so selecting is easy (links inside keep the arrow) */
-html.has-cursor p, html.has-cursor .row-b { cursor: text !important; }
-html.has-cursor p a, html.has-cursor .row-b a { cursor: none !important; }
-.cursor.text { opacity: 0 !important; }
 .filters .f { white-space: nowrap; }
 @media (max-width: 820px) { .filters { gap: 2px; } .filters .f { padding: 8px 10px; font-size: 13px; } }
 

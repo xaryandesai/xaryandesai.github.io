@@ -449,9 +449,9 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
-  // Cursor: follows the pointer (instantly with reduced motion), a ring over links and buttons, cream over the footer.
+  // Blue arrow follows the pointer; links tilt it, and the footer turns it cream.
   if (fine) {
-    const c = document.createElement('div'); c.className = 'cursor'; c.setAttribute('aria-hidden', 'true'); document.body.append(c)
+    const c = document.createElement('div'); c.className = 'cursor'; c.setAttribute('aria-hidden', 'true'); c.dataset.label = 'you'; document.body.append(c)
     c.innerHTML = '<svg viewBox="0 0 22 22"><path d="M2 1.5 L2 18.5 L6.6 14.2 L9.8 21.2 L13 19.8 L9.9 12.9 L16.2 12.6 Z" stroke-width="1.6" stroke-linejoin="round"/></svg>';
     addEventListener('pointerdown', () => c.classList.add('down')); addEventListener('pointerup', () => c.classList.remove('down'));
     document.documentElement.classList.add('has-cursor');
@@ -460,9 +460,11 @@
     addEventListener('pointermove', (e) => {
       x = e.clientX; y = e.clientY; c.classList.add('on');
       const t = e.target instanceof Element ? e.target : null;
+      const social = t?.closest('.hello a[aria-label]');
+      const label = social?.getAttribute('aria-label');
+      c.dataset.label = label ? (label.toLowerCase() === 'email' ? 'Email' : label) : 'you';
       c.classList.toggle('link', !!(t && t.closest('a, button, .ft-tag, [data-label], .mate-tag, .card')));
       c.classList.toggle('dark', !!(t && t.closest('footer')));
-      c.classList.toggle('text', !!(t && t.closest('p, .wp-head p, .row-b') && !t.closest('a, button'))); // reading: the normal text cursor
       if (!raf) raf = requestAnimationFrame(loop);
     }, { passive: true });
     document.addEventListener('pointerleave', () => c.classList.remove('on'));

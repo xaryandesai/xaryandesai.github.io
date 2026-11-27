@@ -34,6 +34,7 @@ jobs:
           python3 -m py_compile prepare_pages.py
           node --check site/script.js
           node --check site/article.js
+          node --check site/redirect.js
       - name: Build public files only
         env:
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
