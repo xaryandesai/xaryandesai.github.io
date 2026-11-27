@@ -31,8 +31,9 @@ jobs:
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
       - name: Check build and browser script syntax
         run: |
-          python3 -m py_compile build.py prepare_pages.py
-          node --check assets/js/main.js
+          python3 -m py_compile prepare_pages.py
+          node --check site/script.js
+          node --check site/article.js
       - name: Build public files only
         env:
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
