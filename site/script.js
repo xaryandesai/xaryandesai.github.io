@@ -482,6 +482,26 @@
     document.addEventListener('pointerdown', (e) => { if (pinned && !hello.contains(e.target)) { pinned = false; open(false); } });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && hero.classList.contains('saying')) { pinned = false; btn.focus(); hero.classList.remove('saying'); btn.setAttribute('aria-expanded', 'false'); } });
   }
+  // Meet Chief: the big Chief watches your cursor, and its word changes while it works
+  const hero = document.querySelector('.chief-hero:not(.note-thumb-canvas)');
+  if (hero?.querySelector('.ch-main .cm') && !reduce) {
+    const g = hero.querySelector('.ch-main .cm');
+    addEventListener('pointermove', (e) => { const r = g.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 320);
+      g.style.setProperty('--lx', `${(dx / d * 4 * k).toFixed(2)}px`); g.style.setProperty('--ly', `${(dy / d * 3 * k).toFixed(2)}px`); }, { passive: true });
+    const vb = hero.querySelector('.ch-verb'), V = ['Rummaging', 'Untangling', 'Wrangling', 'Tinkering', 'Brewing', 'Puzzling', 'Scheming', 'Noodling'];
+    let vi = 0; setInterval(() => { if (!document.hidden && vb) vb.textContent = `${V[++vi % V.length]}…`; }, 3000);
+  }
+  // Meet Chief: the working indicator, the way the app shows it (a new word every few seconds, and a clock)
+  const wkp = document.querySelector('.wkp');
+  if (wkp) {
+    const V = wkp.dataset.verbs.split(','), t0 = Date.now();
+    const fmt = (t) => (t < 60 ? `${t}s` : `${Math.floor(t / 60)}m ${String(t % 60).padStart(2, '0')}s`);
+    const tick = () => wkp.querySelectorAll('.wk-row').forEach((r) => {
+      const el = Math.floor((Date.now() - t0) / 1000) + +r.dataset.start, v = V[(Math.floor(el / 4) + +r.dataset.off) % V.length];
+      r.querySelector('.wk-v').textContent = `${v}…`; r.querySelector('.wk-m').textContent = ` ${fmt(el)}${r.dataset.tail ? `, ${r.dataset.tail}` : ''}`;
+    });
+    tick(); if (!reduce) setInterval(() => { if (!document.hidden) tick(); }, 1000);
+  }
   // Work page filters: cards that don't match fade out, then the rest close up
   const fs = document.querySelectorAll('.filters .f');
   fs.forEach((b) => b.addEventListener('click', () => {
@@ -506,6 +526,7 @@
   // Chiefs outside the hero keep an eye on the pointer too
   const watchers = () => [...document.querySelectorAll('.mate')].filter((m) => !m.closest('.hero'));
   addEventListener('pointermove', (e) => {
+    if (reduce) return;
     for (const m of watchers()) { const g = m.querySelector('.cm'), r = g.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 200);
       g.style.setProperty('--lx', `${(dx / d * 3.4 * k).toFixed(2)}px`); g.style.setProperty('--ly', `${(dy / d * 2.6 * k).toFixed(2)}px`); }
   }, { passive: true });
@@ -541,4 +562,18 @@
       el.addEventListener('pointerleave', () => { box.classList.remove('on'); away = setTimeout(() => { go(sx + 120, sy + 60); sc.classList.remove('in'); }, 500); });
     });
   }
+})();
+
+(() => {
+  const galleries = [...document.querySelectorAll('.chief-hero, .nfig, .cg, .nmoves, .crew-grid')];
+  if (!galleries.length) return;
+  const visible = new WeakMap();
+  const update = el => el.classList.toggle('note-motion-paused', document.hidden || !visible.get(el));
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      visible.set(entry.target, entry.isIntersecting); update(entry.target);
+    }));
+    galleries.forEach(el => observer.observe(el));
+  } else galleries.forEach(el => visible.set(el, true));
+  document.addEventListener('visibilitychange', () => galleries.forEach(update));
 })();
