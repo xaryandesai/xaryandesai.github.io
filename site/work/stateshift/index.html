@@ -1,0 +1,122 @@
+<!doctype html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>When Changing LLM Serving State Becomes the Problem · Aryan Desai</title>
+    <meta name="description" content="A control plane that asks whether a better serving state is worth the cost of getting there.">
+    
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="When Changing LLM Serving State Becomes the Problem">
+    <meta property="og:description" content="A control plane that asks whether a better serving state is worth the cost of getting there.">
+    
+    <meta property="og:image" content="https://xaryandesai.github.io/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/article.css?v=stateshift-type">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "When Changing LLM Serving State Becomes the Problem", "description": "A control plane that asks whether a better serving state is worth the cost of getting there.", "mainEntityOfPage": "https://xaryandesai.github.io/work/stateshift/", "image": "https://xaryandesai.github.io/og.png", "author": {"@type": "Person", "name": "Aryan Desai", "url": "https://xaryandesai.github.io/"}}</script>
+    <link rel="canonical" href="https://xaryandesai.github.io/work/stateshift/"><meta property="og:url" content="https://xaryandesai.github.io/work/stateshift/"></head>
+    <body class="essay-page project-story stateshift-story">
+    <a href="#article-content" class="essay-skip">Skip to article</a>
+    <header class="nav"><a class="l" href="/">Home</a><a class="l on" href="/work/" aria-current="page">Work</a><a class="brand" href="/" aria-label="Aryan Desai, home"><svg class="brand-mark" viewBox="0 0 240 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="aryan"><g fill="none" stroke="#1f1d2b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M44 57 C 38 49, 24 51, 24 64 C 24 77, 36 80, 43 70"/><path d="M48 50 C 47 61, 45 71, 46 80 C 46 84, 50 85, 53 82"/><path d="M70 53 C 68 63, 66 72, 64 81"/><path d="M67 65 C 71 55, 80 50, 90 53"/><path d="M99 52 C 102 61, 106 68, 112 74"/><path d="M132 47 C 126 66, 117 87, 106 101 C 101 107, 92 106, 91 99"/><path d="M166 58 C 160 48, 144 50, 144 65 C 144 80, 157 83, 165 72"/><path d="M170 51 C 169 62, 167 72, 168 81 C 168 85, 172 86, 175 83"/><path d="M191 50 C 190 61, 188 72, 187 82"/><path d="M189 65 C 194 52, 210 47, 215 58 C 218 66, 216 76, 220 83"/></g></svg></a><a class="l" href="/about/">About</a><a class="l" href="/resume/">Resume</a></header>
+    <section class="chief-hero efficiency-hero"
+    aria-labelledby="essay-title">
+    <p class="n-kind ch-kind">Project · 2026</p><div class="ss-type-stage">
+<div class="ss-type-ruler" aria-hidden="true"></div>
+<div class="ss-type-guides" aria-hidden="true"><i></i><i></i><i></i></div>
+<h1 id="essay-title" class="ss-type-title" aria-label="StateShift">
+<span class="ss-type-state">State</span><span class="ss-type-shift">
+<span class="ss-type-ghost" aria-hidden="true">Shift</span>
+<span class="ss-type-word">Shift</span>
+<span class="ss-type-selection" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</span></h1>
+<div class="ss-type-foot" aria-hidden="true"><span></span><i></i><span></span></div>
+</div>
+    
+    <p class="n-dek">A control plane that asks whether a better serving state is worth the cost of getting there.</p>
+    </section>
+    <main class="note-page">
+    <article id="article-content" class="note essay-body" tabindex="-1">
+    <div class="essay-byline">
+    <div class="essay-credit">
+    <span>By Aryan Desai</span>
+    <span class="copy-credit">
+    <button type="button" class="copy-article">Copy link
+    <span class="insp" aria-hidden="true">
+    <i>
+    </i>
+    <i>
+    </i>
+    <i>
+    </i>
+    <i>
+    </i>
+    <b>
+    </b>
+    </span>
+    </button><div class="mate byline-chief" style="--c:#e8603c;" aria-hidden="true"><div class="mate-b"><svg class="mate-cursor" viewBox="0 0 22 22"><path d="M2 1.5 L2 18.5 L6.6 14.2 L9.8 21.2 L13 19.8 L9.9 12.9 L16.2 12.6 Z" fill="#e8603c" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="mate-tag"><svg class="mate-face" viewBox="2 4 60 60"><defs><radialGradient id="cf-project-copy" cx="30%" cy="22%" r="85%"><stop offset="0" stop-color="#ffc27a"/><stop offset=".45" stop-color="#f7963a"/><stop offset="1" stop-color="#e0761c"/></radialGradient></defs><g class="cm r-design"><g class="cb"><path d="M23.5 5.5h17a6 6 0 0 1 5.2 3l8.5 14.7a6 6 0 0 1 0 6l-8.5 14.7a6 6 0 0 1-5.2 3h-17a6 6 0 0 1-5.2-3L9.8 29.2a6 6 0 0 1 0-6l8.5-14.7a6 6 0 0 1 5.2-3z" transform="translate(0 6)" fill="url(#cf-project-copy)"/><g class="ce"><rect x="24.0" y="26" width="4.6" height="11" rx="2.3" fill="#141414" transform="rotate(8 26.3 31.5)"/><rect x="38.0" y="26" width="4.6" height="11" rx="2.3" fill="#141414" transform="rotate(8 40.3 31.5)"/></g></g></g></svg><b>Chief</b><i>design</i></span></div></div></span>
+    </div>
+    <p class="essay-meta">Independent project · 4 min read
+    </p>
+    <span class="essay-status"
+    role="status" aria-live="polite">
+    </span>
+    </div>
+    <div class="project-details"><a href="https://github.com/xaryandesai/stateshift">View the project on GitHub ↗</a></div>
+    <p class="n-part">1 · The question</p><h2>When Changing LLM Serving State Becomes the Problem</h2>
+<p>A serving configuration can look better in a benchmark and still be a poor place to move next. The process may need to restart, caches may be cold, and the workload may end before the new state recovers.</p>
+<p>I built StateShift to study that decision: when is a projected improvement large enough, and long-lived enough, to justify changing state?</p>
+<p>StateShift is a local Python control plane for LLM inference infrastructure. The request-serving path handles streaming and telemetry. A separate control path consumes evidence, predicts supported performance, accounts for transition overhead, and emits a local decision. It does not operate a live fleet.</p>
+<p class="n-part">2 · The measurements</p>
+<h2>A restart is part of the decision</h2>
+<p>The measurement setup was deliberately bounded: a free Tesla T4 in Colab, vLLM 0.31.0, and a pinned Qwen/Qwen2.5-0.5B-Instruct revision.</p>
+<p>The repeated cache study used eight workers, two arrivals per second, 32 requests per trial, and matched traces. For shared-prefix workloads, arrival time to first token at the 95th percentile was 164.70–170.78 ms with caching enabled and 311.90–320.77 ms without it, across three repetitions per state in one session.</p>
+<p>But the six measured process transitions took 42.15–44.28 seconds from restart to recovery. These were same-GPU restarts with disk-cached weights, not cloud provisioning or production migrations. The experiment scripted the state changes; a live controller did not choose them.</p>
+<figure class="nfig research-figure"><a href="/art/posts/stateshift-cache-comparison.png" aria-label="Open the measured cache comparison chart at full size"><img src="/art/posts/stateshift-cache-comparison.png" width="1800" height="640" loading="lazy" alt="Measured cache trials: shared-prefix TTFT p95 is lower with caching, while an unexplained unique-workload outlier remains visible."></a><figcaption>Measured repeated study on one T4 session. Cache on/off and declared reuse are shown separately. <a href="/art/posts/stateshift-cache-comparison.png">Open full-size chart ↗</a></figcaption></figure>
+<p>Neither comparison is enough on its own. A useful decision also needs the remaining workload horizon, a transition estimate, and evidence that the performance prediction applies to this workload.</p>
+<p>The planner estimates useful time after the transition, then accounts for transition cost, uncertainty, and configured risk. Required cost terms stay undefined when their evidence is missing. The decision fails closed rather than silently treating the missing value as zero. <a href="https://github.com/xaryandesai/stateshift/blob/main/docs/ARCHITECTURE.md">Planner and support rules →</a></p>
+<p class="n-part">3 · The boundaries</p>
+<h2>Keep serving fast and control inspectable</h2>
+<p>The serving API owns validation, request IDs, streaming, timing, and cleanup. Mock and vLLM adapters share an interface. The controller stays outside token scheduling and request dispatch.</p>
+<p>Instead, it reads immutable records describing serving state, workload, metrics, and provenance. That lets me exercise durable recovery and policy replay locally without presenting a synthetic backend as a production cluster.</p>
+<p>The predictor is conservative too. Model revision, runtime, GPU topology, replica count, batching, cache configuration, and objectives must match. Within that exact state, it selects nearby supported workload regions. Outside support, it abstains.</p>
+<p>In a prospective holdout, the frozen predictor forecast 24 of 32 trials and abstained on all eight distant-workload trials. On those same 24 supported trials, TTFT mean absolute relative error was 26.81%, versus 33.25% for a frozen per-state constant baseline. Abstentions were kept separate, not counted as zero error. This is limited evidence from one new session. <a href="https://github.com/xaryandesai/stateshift/blob/main/docs/TECHNICAL_REPORT.md#6-prospective-holdout-supplement-october-14">Holdout setup and limits →</a></p>
+<p class="n-part">4 · The tradeoff</p>
+<h2>Fewer switches did not mean a better policy</h2>
+<p>The most instructive result came from a separate, fully synthetic replay. Transition-aware control made two switches while the instantaneous policy made twelve. Yet its modeled objective was worse: 33.61 versus 14.16 under the declared hypothetical accounting.</p>
+<p>Those values are modeled USD under constructed price and SLO assumptions, not provider bills or measured savings. Avoiding switches delayed a necessary response. The transition-aware policy accumulated 32 modeled SLO-bad seconds, compared with 12 for the instantaneous policy.</p>
+<p>That changed how I thought about hysteresis. Preventing oscillation is useful, but switch count is not a quality metric by itself. The controller needs to show that reduced switching is worth the response delay.</p>
+<p>The measured work offered a similar reminder. One cache-off unique-workload trial had a 916.31 ms p95. Its cause was not established, so I retained and labeled it. <a href="https://github.com/xaryandesai/stateshift/blob/main/docs/TECHNICAL_REPORT.md">Results and claim boundaries →</a></p>
+<h2>What I would test next</h2>
+<p>The working prototype includes empirical prediction, transition accounting, hysteresis, durable policy state, drift detection, recalibration, rollout and shadow mechanisms, and offline replay. Local verification recorded on October 14 included 218 unit and integration tests, linting, strict type checks, and package builds.</p>
+<p>The studies cover one small model, limited repetitions, and a fixed arithmetic task. They do not establish general quality, calibrated uncertainty, production routing, or live controller savings. The raw evidence archives are retained separately and are not included in a normal Git clone.</p>
+<p>I would first repeat the holdout across more sessions and workloads, collect real cost and quality evidence, and compare against stronger operational baselines. A narrowly scoped actuator would come after that, with explicit rollback and resource isolation.</p>
+<p>Changing serving state is itself part of inference behavior. StateShift makes that transition explicit, so the decision can be inspected even when the hoped-for improvement does not arrive.</p>
+<p class="n-back">
+    <a class="all-work" href="/work/">More work and notes →</a>
+    </p>
+    </article>
+    </main><footer id="about">
+  <div class="ft-curve"><svg viewBox="0 0 6634 3317" aria-hidden="true"><path d="M0 3317 C0 1485 1658.5 0 3317 0 C4975.5 0 6634 1485 6634 3317 Z" fill="#1f2a44"/></svg></div>
+  <div class="ft">
+    <div class="ft-head">
+      <h2>There’s always <em>more</em><br>to figure out.</h2>
+      <div class="ft-tag" style="--x:-338px;--y:-78px;--r:-8deg;--mx:-100px;--my:-96px"><span>AI agents</span></div><div class="ft-tag" style="--x:-338px;--y:26px;--r:3deg;--mx:-110px;--my:92px"><span>Reliable systems</span></div><div class="ft-tag" style="--x:16px;--y:104px;--r:0deg;--mx:40px;--my:124px"><span>Experiments</span></div><div class="ft-tag" style="--x:334px;--y:40px;--r:4deg;--mx:112px;--my:70px"><span>Side projects</span></div><div class="ft-tag" style="--x:342px;--y:-84px;--r:8deg;--mx:92px;--my:-110px"><span>Writing</span></div>
+    </div>
+    <div class="ft-body"><p>I like conversations about good software, interesting problems, and things that might be worth building.</p>
+      <p>Have something in your mind? <a href="mailto:ardesaii@asu.edu">Say hello</a>.</p></div>
+    <div class="ft-row">
+      <div class="ft-id"><svg class="brand-mark" viewBox="0 0 240 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="aryan"><g fill="none" stroke="#f3e2c0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M44 57 C 38 49, 24 51, 24 64 C 24 77, 36 80, 43 70"/><path d="M48 50 C 47 61, 45 71, 46 80 C 46 84, 50 85, 53 82"/><path d="M70 53 C 68 63, 66 72, 64 81"/><path d="M67 65 C 71 55, 80 50, 90 53"/><path d="M99 52 C 102 61, 106 68, 112 74"/><path d="M132 47 C 126 66, 117 87, 106 101 C 101 107, 92 106, 91 99"/><path d="M166 58 C 160 48, 144 50, 144 65 C 144 80, 157 83, 165 72"/><path d="M170 51 C 169 62, 167 72, 168 81 C 168 85, 172 86, 175 83"/><path d="M191 50 C 190 61, 188 72, 187 82"/><path d="M189 65 C 194 52, 210 47, 215 58 C 218 66, 216 76, 220 83"/></g></svg><small>© 2026 Aryan Desai. All rights reserved.</small></div>
+      <div class="ft-cols">
+        <div class="ft-col"><b>Connect</b><a href="mailto:ardesaii@asu.edu">Send an Email</a><a href="https://www.linkedin.com/in/aryandesai/">LinkedIn</a><a href="https://github.com/xaryandesai">GitHub</a><a href="https://x.com/ardesaiiiii">X</a></div>
+        <div class="ft-col"><b>Pages</b><a href="/">Home</a><a href="/work/">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a></div>
+      </div>
+    </div>
+  </div>
+</footer><script src="/script.js?v=app-cursor">
+    </script>
+    <script src="/article.js?v=chief-copy" defer>
+    </script>
+    </body>
+    </html>

@@ -1,0 +1,136 @@
+<!doctype html>
+    <html lang="en">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>What Does an AI Agent Need to Know Before It Says “Done”? · Aryan Desai</title>
+    <meta name="description" content="Building a verification system that checks what an agent’s evidence supports, and what it still needs to find out.">
+    
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="What Does an AI Agent Need to Know Before It Says “Done”?">
+    <meta property="og:description" content="Building a verification system that checks what an agent’s evidence supports, and what it still needs to find out.">
+    
+    <meta property="og:image" content="https://xaryandesai.github.io/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/article.css?v=stateshift-type">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "What Does an AI Agent Need to Know Before It Says \u201cDone\u201d?", "description": "Building a verification system that checks what an agent\u2019s evidence supports, and what it still needs to find out.", "mainEntityOfPage": "https://xaryandesai.github.io/work/agent-completion-check/", "image": "https://xaryandesai.github.io/og.png", "author": {"@type": "Person", "name": "Aryan Desai", "url": "https://xaryandesai.github.io/"}}</script>
+    <link rel="canonical" href="https://xaryandesai.github.io/work/agent-completion-check/"><meta property="og:url" content="https://xaryandesai.github.io/work/agent-completion-check/"></head>
+    <body class="essay-page project-story ">
+    <a href="#article-content" class="essay-skip">Skip to article</a>
+    <header class="nav"><a class="l" href="/">Home</a><a class="l on" href="/work/" aria-current="page">Work</a><a class="brand" href="/" aria-label="Aryan Desai, home"><svg class="brand-mark" viewBox="0 0 240 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="aryan"><g fill="none" stroke="#1f1d2b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M44 57 C 38 49, 24 51, 24 64 C 24 77, 36 80, 43 70"/><path d="M48 50 C 47 61, 45 71, 46 80 C 46 84, 50 85, 53 82"/><path d="M70 53 C 68 63, 66 72, 64 81"/><path d="M67 65 C 71 55, 80 50, 90 53"/><path d="M99 52 C 102 61, 106 68, 112 74"/><path d="M132 47 C 126 66, 117 87, 106 101 C 101 107, 92 106, 91 99"/><path d="M166 58 C 160 48, 144 50, 144 65 C 144 80, 157 83, 165 72"/><path d="M170 51 C 169 62, 167 72, 168 81 C 168 85, 172 86, 175 83"/><path d="M191 50 C 190 61, 188 72, 187 82"/><path d="M189 65 C 194 52, 210 47, 215 58 C 218 66, 216 76, 220 83"/></g></svg></a><a class="l" href="/about/">About</a><a class="l" href="/resume/">Resume</a></header>
+    <section class="chief-hero efficiency-hero"
+    aria-labelledby="essay-title">
+    <p class="n-kind ch-kind">Project · 2026</p><figure class="acc-canvas"
+aria-label="Illustrative completion claim with insufficient evidence">
+
+<div class="acc-scene">
+<div class="acc-paper acc-claim">
+<span class="acc-paper-label">The agent says</span>
+<p class="acc-quote">“I found <span class="acc-selected">all<i></i><i></i><i></i><i></i></span>
+<br>the records.”</p>
+<code>[1, 2, 3]</code>
+<div class="acc-review"><span aria-hidden="true">?</span> What proves “all”?</div>
+</div>
+<div class="acc-paper acc-history">
+<span class="acc-paper-label">The evidence says</span>
+<div class="acc-record"><b>1</b><span>Matching record<i></i></span></div>
+<div class="acc-record"><b>2</b><span>Matching record<i></i></span></div>
+<div class="acc-unread"><span aria-hidden="true">···</span><span>Next page not read</span></div>
+<div class="acc-verdict">Unresolved</div>
+</div>
+</div>
+<figcaption>The answer might be correct. The evidence doesn’t establish it yet.</figcaption>
+</figure>
+
+    <h1 id="essay-title">Agent Completion Check</h1>
+    <p class="n-dek">Building a verification system that checks what an agent’s evidence supports, and what it still needs to find out.</p>
+    </section>
+    <main class="note-page">
+    <article id="article-content" class="note essay-body" tabindex="-1">
+    <div class="essay-byline">
+    <div class="essay-credit">
+    <span>By Aryan Desai</span>
+    <span class="copy-credit">
+    <button type="button" class="copy-article">Copy link
+    <span class="insp" aria-hidden="true">
+    <i>
+    </i>
+    <i>
+    </i>
+    <i>
+    </i>
+    <i>
+    </i>
+    <b>
+    </b>
+    </span>
+    </button><div class="mate byline-chief" style="--c:#e8603c;" aria-hidden="true"><div class="mate-b"><svg class="mate-cursor" viewBox="0 0 22 22"><path d="M2 1.5 L2 18.5 L6.6 14.2 L9.8 21.2 L13 19.8 L9.9 12.9 L16.2 12.6 Z" fill="#e8603c" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="mate-tag"><svg class="mate-face" viewBox="2 4 60 60"><defs><radialGradient id="cf-project-copy" cx="30%" cy="22%" r="85%"><stop offset="0" stop-color="#ffc27a"/><stop offset=".45" stop-color="#f7963a"/><stop offset="1" stop-color="#e0761c"/></radialGradient></defs><g class="cm r-design"><g class="cb"><path d="M23.5 5.5h17a6 6 0 0 1 5.2 3l8.5 14.7a6 6 0 0 1 0 6l-8.5 14.7a6 6 0 0 1-5.2 3h-17a6 6 0 0 1-5.2-3L9.8 29.2a6 6 0 0 1 0-6l8.5-14.7a6 6 0 0 1 5.2-3z" transform="translate(0 6)" fill="url(#cf-project-copy)"/><g class="ce"><rect x="24.0" y="26" width="4.6" height="11" rx="2.3" fill="#141414" transform="rotate(8 26.3 31.5)"/><rect x="38.0" y="26" width="4.6" height="11" rx="2.3" fill="#141414" transform="rotate(8 40.3 31.5)"/></g></g></g></svg><b>Chief</b><i>design</i></span></div></div></span>
+    </div>
+    <p class="essay-meta">Independent project · 5 min read
+    </p>
+    <span class="essay-status"
+    role="status" aria-live="polite">
+    </span>
+    </div>
+    <div class="project-details"><a href="https://github.com/xaryandesai/agent-completion-check">View the project on GitHub ↗</a></div>
+    <p class="n-part">1 · The question</p><h2>What Does an AI Agent Need to Know Before It Says “Done”?</h2>
+<p>An agent can make valid tool calls and still finish with an unsupported answer. It might read a page of tickets, update everything on that page, and miss another matching ticket behind a cursor.</p>
+<p>I built Agent Completion Check to investigate that gap. When an agent says its task is finished, what do its observations actually establish? And if they are insufficient, what should it read next?</p>
+<p>The project is a Python verification system and a local experiment lab. I designed and implemented it with AI coding assistance. Its job is to assess explicit claims and identify missing evidence, under the guarantees of the adapter supplying that evidence.</p>
+<h2>A correct guess is still a guess</h2>
+<p>Suppose an agent proposes <code>[1, 2, 3]</code> as the complete list of matching records. It has observed records 1 and 2, and another page is available.</p>
+<p>That history fits two states. The final page of the same stable snapshot might contain only record 3, making the proposed list exact. It might contain records 3 and 4, making the list incomplete. The observations cannot distinguish them.</p>
+<p>I made that uncertainty an explicit result. The checker returns <strong>supported</strong>, <strong>contradicted</strong>, or <strong>unresolved</strong>. An unresolved claim might happen to be correct. There simply is not enough evidence to approve it.</p>
+<p>Different claims need different evidence. Finding one matching record needs a valid witness. Listing every matching record needs complete coverage. Reading every proposed ID cannot establish that the list omitted nothing.</p>
+<p class="n-part">2 · The boundary</p>
+<h2>Keep the checker separate from the recovery policy</h2>
+<p>The runtime separates the policy choosing reads, the adapter returning observations, and the checker assessing what those observations support. The laboratory can inspect hidden state and construct counterexamples; the executing policy cannot.</p>
+<p>A stable snapshot can make pages composable into a complete scan. Weak pagination may never justify an exhaustive claim, even when the returned IDs happen to match the answer. I wanted those assumptions represented in the interface rather than inferred from a successful response.</p>
+<p>The tools run behind a JSON subprocess backed by SQLite. This makes serialization, process restarts, and lost responses part of the experiment.</p>
+<p>A worker can commit a response and fail before delivering it. The caller cannot use an observation it never received. Retrying the same request ID can recover the stored response, while the failed attempt still consumes budget. <a href="https://github.com/xaryandesai/agent-completion-check/blob/main/docs/LOCAL_TOOLS_RESULTS.md">Process integration details →</a></p>
+<p>Changing data creates another boundary. The reusable repair API checks a frozen observation boundary. A separate acceptance adapter checks the evidence and live revision, then records acceptance in one SQLite transaction. That closes the tested gap between checking and accepting inside that database. It does not promise anything about later writes or side effects in another service.</p>
+<p class="n-part">3 · The experiments</p>
+<h2>Resolution is not completion</h2>
+<p>In an authored synthetic workload of 81 claims per condition, selective repair resolved 72 claims, compared with 51 for guarded fixed repair. It used 252 repair attempts rather than 290, under the same 32-attempt repair ceiling. Each condition also accounted for 240 shared prefix calls; those are separate from the repair counts.</p>
+<p>The extra 21 resolutions were correct refutations. The checker had established that the proposed answers were wrong.</p>
+<p>That distinction changed how I reported the result. Settling an evidence question can help recovery, but it does not finish the agent’s task. The workload also deliberately included faulty lists with nonexistent IDs, which made targeted reads especially useful. These counts describe that experiment, not a general improvement in agent success. <a href="https://github.com/xaryandesai/agent-completion-check/blob/main/results/local-tools-v1/summary.json">Stored results →</a></p>
+<h2>The simpler rule earned its place</h2>
+<p>Another experiment tested whether retrieval lessons could transfer to fresh tasks. For a claim that already named a witness, the useful lesson was simple: read that record first.</p>
+<p>Across two development tasks and 36 evaluation tasks, learned routing used 54 repair attempts, including development. The existing configuration used 64. A fixed point-first rule used 50.</p>
+<p>Both learned routing and point-first used 48 repair attempts during evaluation and resolved the same claims correctly. Counting development cost made the fixed rule cheaper. I adopted it for named-witness verification. These are tool-attempt counts, not latency measurements. <a href="https://github.com/xaryandesai/agent-completion-check/blob/main/docs/TRANSFER_RESULTS.md">Setup, results, and limits →</a></p>
+<p class="n-part">4 · What I learned</p>
+<h2>More evidence does not automatically fix the answer</h2>
+<p>Later work added answer recovery. In a small supervised pilot, obtaining the right evidence did not reliably correct the model’s submitted answer. A domain-specific constructor supplied the correction for the narrow arithmetic task. That was a useful system behavior, but it was not an improvement in the model’s reasoning.</p>
+<p>I also extended accounting across multiple episodes, so request ownership, episode results, and campaign totals can be reconciled. The campaign conformance cases use scripted responses. Their token counters are fixtures, not measured model usage.</p>
+<p>Stored runs contain inputs, observations, decisions, and summaries. Audits reconstruct outcomes and costs; replay checks reproduce logical records rather than requiring identical SQLite file bytes. Tests exercise missing pages, deleted witnesses, stale evidence, lost responses, transaction boundaries, and exhausted budgets.</p>
+<p>This remains a local research prototype. Its strongest evidence concerns explicit contracts, synthetic environments, trusted adapter guarantees, and bounded failure cases. It does not establish production readiness or general agent reliability.</p>
+<p>The next comparison is with real agents on independently constructed tasks, charging for proposal, repair, and probing costs. The simple fixed policies belong in that comparison. They have already shown me where another mechanism earns its complexity.</p>
+<p class="n-back">
+    <a class="all-work" href="/work/">More work and notes →</a>
+    </p>
+    </article>
+    </main><footer id="about">
+  <div class="ft-curve"><svg viewBox="0 0 6634 3317" aria-hidden="true"><path d="M0 3317 C0 1485 1658.5 0 3317 0 C4975.5 0 6634 1485 6634 3317 Z" fill="#1f2a44"/></svg></div>
+  <div class="ft">
+    <div class="ft-head">
+      <h2>There’s always <em>more</em><br>to figure out.</h2>
+      <div class="ft-tag" style="--x:-338px;--y:-78px;--r:-8deg;--mx:-100px;--my:-96px"><span>AI agents</span></div><div class="ft-tag" style="--x:-338px;--y:26px;--r:3deg;--mx:-110px;--my:92px"><span>Reliable systems</span></div><div class="ft-tag" style="--x:16px;--y:104px;--r:0deg;--mx:40px;--my:124px"><span>Experiments</span></div><div class="ft-tag" style="--x:334px;--y:40px;--r:4deg;--mx:112px;--my:70px"><span>Side projects</span></div><div class="ft-tag" style="--x:342px;--y:-84px;--r:8deg;--mx:92px;--my:-110px"><span>Writing</span></div>
+    </div>
+    <div class="ft-body"><p>I like conversations about good software, interesting problems, and things that might be worth building.</p>
+      <p>Have something in your mind? <a href="mailto:ardesaii@asu.edu">Say hello</a>.</p></div>
+    <div class="ft-row">
+      <div class="ft-id"><svg class="brand-mark" viewBox="0 0 240 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="aryan"><g fill="none" stroke="#f3e2c0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M44 57 C 38 49, 24 51, 24 64 C 24 77, 36 80, 43 70"/><path d="M48 50 C 47 61, 45 71, 46 80 C 46 84, 50 85, 53 82"/><path d="M70 53 C 68 63, 66 72, 64 81"/><path d="M67 65 C 71 55, 80 50, 90 53"/><path d="M99 52 C 102 61, 106 68, 112 74"/><path d="M132 47 C 126 66, 117 87, 106 101 C 101 107, 92 106, 91 99"/><path d="M166 58 C 160 48, 144 50, 144 65 C 144 80, 157 83, 165 72"/><path d="M170 51 C 169 62, 167 72, 168 81 C 168 85, 172 86, 175 83"/><path d="M191 50 C 190 61, 188 72, 187 82"/><path d="M189 65 C 194 52, 210 47, 215 58 C 218 66, 216 76, 220 83"/></g></svg><small>© 2026 Aryan Desai. All rights reserved.</small></div>
+      <div class="ft-cols">
+        <div class="ft-col"><b>Connect</b><a href="mailto:ardesaii@asu.edu">Send an Email</a><a href="https://www.linkedin.com/in/aryandesai/">LinkedIn</a><a href="https://github.com/xaryandesai">GitHub</a><a href="https://x.com/ardesaiiiii">X</a></div>
+        <div class="ft-col"><b>Pages</b><a href="/">Home</a><a href="/work/">Work</a><a href="/about/">About</a><a href="/resume/">Resume</a></div>
+      </div>
+    </div>
+  </div>
+</footer><script src="/script.js?v=app-cursor">
+    </script>
+    <script src="/article.js?v=chief-copy" defer>
+    </script>
+    </body>
+    </html>
